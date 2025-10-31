@@ -1,0 +1,98 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-server
+  namespace: chat-app
+spec:
+  selector:
+    app: chat-server
+  ports:
+    - name: http
+      port: 5002
+      targetPort: 5002
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-server
+  namespace: chat-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chat-server
+  template:
+    metadata:
+      labels:
+        app: chat-server
+        app.kubernetes.io/name: chat-server
+    spec:
+      containers:
+        - name: chat-server
+          image: chat-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5002
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://0.0.0.0:5002"
+            - name: ConnectionStrings__MongoDB
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: mongo-connection-string
+            - name: ConnectionStrings__chatdb
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: mongo-connection-string
+            - name: ConnectionStrings__Redis
+              value: "chat-redis:6379"
+            - name: MongoDatabase
+              valueFrom:
+                configMapKeyRef:
+                  name: chat-config
+                  key: MONGO_DATABASE
+            - name: JwtConfig__SecretKey
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: jwt-secret
+            - name: JwtConfig__Issuer
+              value: "ChatApp"
+            - name: JwtConfig__Audience
+              value: "ChatClients"
+            - name: Orleans__ClusterId
+              value: "chat-cluster"
+            - name: Orleans__ServiceId
+              value: "chat-service"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.chat-app.svc.cluster.local:4317"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "grpc"
+            - name: OTEL_SERVICE_NAME
+              value: "chat-server"
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "deployment.environment=production"
+          envFrom:
+            - configMapRef:
+                name: chat-config
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 600m
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /alive
+              port: 5002
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5002
+            initialDelaySeconds: 10
+            periodSeconds: 10

@@ -1,0 +1,33 @@
+{
+  "folders": [
+    {
+      "path": "Chat.Server"
+    },
+    {
+      "path": "Chat.Auth"
+    },
+    {
+      "path": "Chat.Client"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git_backup": true,
+      "**/node_modules": true,
+      "**/bin": true,
+      "**/obj": true
+    },
+    // Prefer the solution file at workspace root for C# features
+    "csharp.slnPath": "${workspaceFolder}/ChatRedisBackPlane.sln",
+    // Ask OmniSharp to use modern .NET runtime when available
+    "omnisharp.useModernNet": true,
+    // Reduce file watcher noise
+    "files.watcherExclude": {
+      "**/node_modules/**": true,
+      "**/.git/**": true,
+      "**/bin/**": true,
+      "**/obj/**": true,
+      "**/dist/**": true
+    }
+  }
+}

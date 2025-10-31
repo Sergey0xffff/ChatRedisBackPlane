@@ -1,0 +1,77 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "🎯 Aspire AppHost (F5)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "buildSolution",
+      "program": "${workspaceFolder}/Chat.AppHost/bin/Debug/net9.0/Chat.AppHost.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Chat.AppHost",
+      "stopAtEntry": false,
+      "console": "integratedTerminal",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "Debug Chat.Auth",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "buildSolution",
+      "program": "${workspaceFolder}/Chat.Auth/bin/Debug/net9.0/Chat.Auth.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Chat.Auth",
+      "stopAtEntry": false,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug Chat.Server",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "buildSolution",
+      "program": "${workspaceFolder}/Chat.Server/bin/Debug/net9.0/Chat.Server.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Chat.Server",
+      "stopAtEntry": false,
+      "console": "integratedTerminal",
+      "env": {
+        "ASPNETCORE_URLS": "http://localhost:5002"
+      }
+    },
+    {
+      "name": "Run/Debug Client (open browser)",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "runClient",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/Chat.Client",
+      // On macOS open Chrome with DevTools auto-opened for the tab
+      "runtimeArgs": ["--auto-open-devtools-for-tabs"],
+      // Use an isolated profile so we don't disturb your regular Chrome session
+      "userDataDir": "${workspaceFolder}/.vscode/chrome"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🚀 Aspire - Run All (Recommended)",
+      "preLaunchTask": "buildSolution",
+      "configurations": [],
+      "presentation": {
+        "hidden": false,
+        "group": "aspire",
+        "order": 1
+      }
+    },
+    {
+      "name": "Run All services (Auth + Server)",
+      "configurations": ["Debug Chat.Auth", "Debug Chat.Server"]
+    },    
+    {
+      "name": "Run All (Auth + Server + Client)",
+      "configurations": ["Debug Chat.Auth", "Debug Chat.Server", "Run/Debug Client (open browser)"]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chat-auth
+  namespace: chat-app
+spec:
+  selector:
+    app: chat-auth
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chat-auth
+  namespace: chat-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chat-auth
+  template:
+    metadata:
+      labels:
+        app: chat-auth
+        app.kubernetes.io/name: chat-auth
+    spec:
+      containers:
+        - name: chat-auth
+          image: chat-auth:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: ASPNETCORE_URLS
+              value: "http://0.0.0.0:5000"
+            - name: ConnectionStrings__MongoDB
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: mongo-connection-string
+            - name: ConnectionStrings__chatdb
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: mongo-connection-string
+            - name: MongoDatabase
+              valueFrom:
+                configMapKeyRef:
+                  name: chat-config
+                  key: MONGO_DATABASE
+            - name: JwtConfig__SecretKey
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: jwt-secret
+            - name: JwtConfig__Issuer
+              value: "ChatApp"
+            - name: JwtConfig__Audience
+              value: "ChatClients"
+            - name: JwtConfig__ExpiryInMinutes
+              value: "60"
+            - name: ADMIN_USERNAME
+              value: "admin"
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chat-secrets
+                  key: admin-password
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.chat-app.svc.cluster.local:4317"
+            - name: OTEL_EXPORTER_OTLP_PROTOCOL
+              value: "grpc"
+            - name: OTEL_SERVICE_NAME
+              value: "chat-auth"
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: "deployment.environment=production"
+          envFrom:
+            - configMapRef:
+                name: chat-config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            httpGet:
+              path: /alive
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10

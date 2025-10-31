@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "buildSolution",
+      "type": "shell",
+      "command": "dotnet build ${workspaceFolder}/ChatRedisBackPlane.sln",
+      "group": "build",
+      "problemMatcher": ["$msCompile"]
+    },
+    {
+      "label": "runClient",
+      "type": "shell",
+      "command": "npm install && npm run dev",
+      "options": { "cwd": "${workspaceFolder}/Chat.Client" },
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "runAuth",
+      "type": "shell",
+      "command": "dotnet run --project ${workspaceFolder}/Chat.Auth",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "runServer",
+      "type": "shell",
+      "command": "dotnet run --project ${workspaceFolder}/Chat.Server",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

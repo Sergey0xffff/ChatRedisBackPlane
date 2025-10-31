@@ -1,0 +1,33 @@
+groups:
+  - name: chatapp-alerts
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_received_total{service=~"chat-auth|chat-server", http_response_status_code=~"5.."}[5m]))
+            /
+          sum(rate(http_requests_received_total{service=~"chat-auth|chat-server"}[5m])) > 0.01
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate"
+          description: "Error rate exceeds 1% for two minutes. Check the auth and chat services."
+
+      - alert: RedisUnavailable
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Redis is unavailable"
+          description: "Redis exporter reports the database is unreachable."
+
+      - alert: MongoUnavailable
+        expr: mongodb_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MongoDB is unavailable"
+          description: "MongoDB exporter reports the database is unreachable."

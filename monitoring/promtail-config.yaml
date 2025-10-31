@@ -1,0 +1,66 @@
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: loadtests
+    static_configs:
+      - targets:
+          - localhost
+        labels:
+          job: loadtests
+          app: chat-loadtests
+          environment: production
+          __path__: /var/log/loadtests/loadtests*.log
+    pipeline_stages:
+      - json:
+          expressions:
+            level: '["@l"]'
+            message: '["@m"]'
+            application: application
+            scenario: scenario
+            test: test
+            exception: '["@x"]'
+      - labels:
+          level:
+          application:
+          scenario:
+          test:
+          environment:
+
+  - job_name: chat-services
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: chat-auth
+          app: chat-auth
+          service: chat-auth
+          environment: production
+          __path__: /var/log/chat-services/chat-auth*.json
+      - targets: [localhost]
+        labels:
+          job: chat-server
+          app: chat-server
+          service: chat-server
+          environment: production
+          __path__: /var/log/chat-services/chat-server*.json
+    pipeline_stages:
+      - json:
+          expressions:
+            level: '["@l"]'
+            message: '["@m"]'
+            exception: '["@x"]'
+            service: ServiceName
+            environment: EnvironmentName
+            machine: MachineName
+      - labels:
+          level:
+          service:
+          environment:
+          machine:

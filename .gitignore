@@ -1,0 +1,41 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+.vscode/chrome
+
+load_test_reports/
+mongo_data/
+artifacts/
+
+# Node
+node_modules/
+dist/
+/.vite
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+
+# Mongo data folder
+/Chat.Server/mongo_data/
+
+# Client build
+/Chat.Client/dist/
+
+# Dotenv files
+.env
+.env.production
