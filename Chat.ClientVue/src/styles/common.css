@@ -1,0 +1,54 @@
+/* Global common styles and utilities for Chat.ClientVue */
+
+/* Layout helpers */
+.container-800 { width: 800px; margin: 0 auto; }
+.container-420 { width: 420px; margin: 0 auto; }
+.row { display: flex; align-items: center; }
+.row-between { display: flex; align-items: center; justify-content: space-between; }
+.flex { display: flex; }
+.justify-center { justify-content: center; }
+.full-width { width: 100%; }
+.flex-1 { flex: 1; min-width: 0; }
+.center { text-align: center; }
+.min-h-screen { min-height: 100vh; }
+
+/* Spacing */
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-0 { margin-top: 0; }
+.m-0 { margin: 0; }
+.ml-8 { margin-left: 8px; }
+.p-24 { padding: 24px; }
+.px-24 { padding-left: 24px; padding-right: 24px; }
+.pt-12 { padding-top: 12px; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+
+/* Borders */
+.border-top-dashed { border-top: 1px dashed #f0f0f0; }
+
+/* Colors / Text */
+.bg-white { background: #fff; }
+.text-muted { font-size: 12px; color: rgba(0, 0, 0, 0.45); }
+.text-blue { color: #1677ff; }
+.text-sm { font-size: 12px; }
+.text-18 { font-size: 18px; }
+.font-semibold { font-weight: 600; }
+
+/* Chat specific */
+.status-dot { width: 10px; height: 10px; border-radius: 12px; background: #ff4d4f; }
+.status-dot.is-connected { background: #52c41a; }
+.status-dot.is-connecting { background: #faad14; }
+.status-dot.is-disconnected { background: #ff4d4f; }
+
+.status-text { font-size: 13px; color: #595959; }
+
+.messages-list { height: 300px; overflow-y: auto; }
+
+/* Feedback / lists */
+.errors { color: #a8071a; }
+.list-compact { margin-top: 8px; padding-left: 18px; }
+.section-muted { color: #8c8c8c; font-size: 12px; }
+

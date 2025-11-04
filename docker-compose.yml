@@ -1,4 +1,3 @@
-
 services:
   # MongoDB for user authentication
   mongodb:
@@ -111,6 +110,21 @@ services:
     restart: unless-stopped
     ports:
       - "80:80"
+    depends_on:
+      - chat-auth
+      - chat-server
+    networks:
+      - chat-network
+
+  # Chat.ClientVue (Vue frontend)
+  chat-client-vue:
+    build:
+      context: .
+      dockerfile: Chat.ClientVue/Dockerfile
+    container_name: chat-client-vue
+    restart: unless-stopped
+    ports:
+      - "81:80"
     depends_on:
       - chat-auth
       - chat-server

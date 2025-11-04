@@ -1,0 +1,17 @@
+{
+  "login": {
+    "username": "Имя пользователя",
+    "password": "Пароль",
+    "loginButton": "Войти",
+    "registerButton": "Зарегистрироваться",
+    "roles": "Роли"
+  },
+  "chat": {
+    "title": "Чат",
+    "inputPlaceholder": "Введите сообщение...",
+    "sendButton": "Отправить",
+    "usersHeader": "Пользователи"
+  },
+  "language": "Язык"
+}
+

@@ -1,0 +1,17 @@
+{
+  "login": {
+    "username": "Username",
+    "password": "Password",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "roles": "Roles"
+  },
+  "chat": {
+    "title": "Chat",
+    "inputPlaceholder": "Type a message...",
+    "sendButton": "Send",
+    "usersHeader": "Users"
+  },
+  "language": "Language"
+}
+
